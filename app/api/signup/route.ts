@@ -15,10 +15,9 @@ export async function POST(req: Request) {
     consent?: string;
   };
   if (!accountId) return Response.json({ error: "accountId required" }, { status: 400 });
-  // The Node SDK sends what you give it, so the server enforces the visitor's choice itself.
-  if (consent !== "granted") return Response.json({ sent: false, reason: "no consent" });
-  const bivrotha = client();
-  await bivrotha.track("signed_up", { plan: "free" }, { accountId });
-  await bivrotha.identify({ accountId, contact: { email } });
-  return Response.json({ sent: true });
+  // The SDK is fail-closed: without the visitor's consent nothing is sent.
+  const visitor = client().withConsent(consent === "granted" ? ["analytics"] : []);
+  const sent = await visitor.track("signed_up", { plan: "free" }, { accountId });
+  if (sent) await visitor.identify({ accountId, contact: { email } });
+  return Response.json(sent ? { sent } : { sent, reason: "no consent" });
 }
