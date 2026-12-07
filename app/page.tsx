@@ -27,7 +27,8 @@ export default function Home() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ accountId, email: "jane@example.com", consent: consentStatus() }),
     });
-    setLog((l) => [...l, `POST /api/signup -> ${res.status} ${JSON.stringify(await res.json())}`]);
+    const body = JSON.stringify(await res.json());
+    setLog((l) => [...l, `POST /api/signup -> ${res.status} ${body}`]);
   };
 
   return (
