@@ -1,0 +1,24 @@
+{
+  "name": "bivrotha-nextjs-quickstart",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "//": "switch to \"@bivrotha/sdk\": \"^0.1.0\" and \"@bivrotha/node\": \"^0.1.0\" once published",
+  "dependencies": {
+    "@bivrotha/node": "github:bivrotha/bivrotha-node",
+    "@bivrotha/sdk": "github:bivrotha/bivrotha-js",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9"
+  }
+}
