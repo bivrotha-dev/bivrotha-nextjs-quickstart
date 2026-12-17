@@ -9,8 +9,8 @@
   },
   "//": "switch to \"@bivrotha/sdk\": \"^0.1.0\" and \"@bivrotha/node\": \"^0.1.0\" once published",
   "dependencies": {
-    "@bivrotha/node": "github:bivrotha/bivrotha-node",
-    "@bivrotha/sdk": "github:bivrotha/bivrotha-js",
+    "@bivrotha/node": "^0.1.0",
+    "@bivrotha/sdk": "^0.1.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

@@ -23,8 +23,8 @@ npm run dev                  # http://localhost:3000
 | Variable | Where | Meaning |
 | --- | --- | --- |
 | `NEXT_PUBLIC_BIVROTHA_PROPERTY_KEY` | browser | Public property key |
-| `BIVROTHA_BASE_URL` | server | Edge URL, default `https://edge.bivrotha.net` |
+| `BIVROTHA_BASE_URL` | server | Edge URL, default `https://edge.bivrotha.com` |
 | `BIVROTHA_PROPERTY_ID` | server | Property id |
 | `BIVROTHA_API_KEY` | server | Property secret (keep private) |
 
-The SDKs are not on npm yet, so `package.json` installs them from GitHub (`github:bivrotha/bivrotha-js`, `github:bivrotha/bivrotha-node`). Switch to `^0.1.0` once published. `bivrotha-sdk.d.ts` holds types for the browser SDK until it ships its own.
+`bivrotha-sdk.d.ts` holds types for the browser SDK until it ships its own.

@@ -3,7 +3,7 @@ import { Bivrotha } from "@bivrotha/node";
 // Built per request so `next build` does not need the secret (the constructor throws without a key).
 const client = () =>
   new Bivrotha({
-    baseUrl: process.env.BIVROTHA_BASE_URL ?? "https://edge.bivrotha.net",
+    baseUrl: process.env.BIVROTHA_BASE_URL ?? "https://edge.bivrotha.com",
     propertyId: process.env.BIVROTHA_PROPERTY_ID,
     apiKey: process.env.BIVROTHA_API_KEY ?? "",
   });
