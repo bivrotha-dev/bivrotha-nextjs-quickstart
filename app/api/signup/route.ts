@@ -19,5 +19,6 @@ export async function POST(req: Request) {
   const visitor = client().withConsent(consent === "granted" ? ["analytics"] : []);
   const sent = await visitor.track("signed_up", { plan: "free" }, { accountId });
   if (sent) await visitor.identify({ accountId, contact: { email } });
+  await visitor.flush(); // track() is queued; send before the function is frozen
   return Response.json(sent ? { sent } : { sent, reason: "no consent" });
 }
