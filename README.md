@@ -22,10 +22,10 @@ npm run dev                  # http://localhost:3000
 
 | Variable | Where | Meaning |
 | --- | --- | --- |
-| `NEXT_PUBLIC_BIVROTHA_PROPERTY_KEY` | browser | Public property key |
+| `NEXT_PUBLIC_BIVROTHA_PROPERTY_KEY` | browser | Public property key (`bvp_...`); a `bvk_` secret here is refused by the SDK |
 | `BIVROTHA_BASE_URL` | server | Edge URL, default `https://edge.bivrotha.com` |
 | `BIVROTHA_PROPERTY_ID` | server | Property id |
-| `BIVROTHA_API_KEY` | server | Property secret (keep private) |
+| `BIVROTHA_API_KEY` | server | Property secret (`bvk_...`, keep private) |
 
 `bivrotha-sdk.d.ts` holds types for the browser SDK until it ships its own.
 
