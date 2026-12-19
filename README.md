@@ -28,3 +28,7 @@ npm run dev                  # http://localhost:3000
 | `BIVROTHA_API_KEY` | server | Property secret (keep private) |
 
 `bivrotha-sdk.d.ts` holds types for the browser SDK until it ships its own.
+
+## Lint
+
+`eslint.config.mjs` enables [`@bivrotha/eslint-plugin`](https://bivrotha.com/docs/lint) with the tracking plan in `schemas/`: unknown events, secrets in client components and personal data in event properties are reported. Install it with `npm i -D eslint @typescript-eslint/parser @bivrotha/eslint-plugin` and run `npx eslint app`.
