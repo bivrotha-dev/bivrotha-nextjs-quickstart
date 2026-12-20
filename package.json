@@ -8,10 +8,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@bivrotha/next": ">=0.4.0 <1",
-    "@bivrotha/node": ">=0.4.0 <1",
-    "@bivrotha/react": ">=0.4.0 <1",
-    "@bivrotha/sdk": ">=0.4.0 <1",
+    "@bivrotha/next": "github:bivrotha-dev/bivrotha-next#c06e76f5cb28b3202c374866d1bd9da6cdd33289",
+    "@bivrotha/node": "github:bivrotha-dev/bivrotha-node#9ef8565ec50e3373239a166449e504d5a3c9b5a6",
+    "@bivrotha/react": "github:bivrotha-dev/bivrotha-react#c988ed833ad611fc031d1f0817ef897354796130",
+    "@bivrotha/sdk": "github:bivrotha-dev/bivrotha-js#8e43d2ac8e7b442a0ade394c8d94623b107b9a83",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
