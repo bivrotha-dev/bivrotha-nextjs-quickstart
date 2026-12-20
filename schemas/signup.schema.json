@@ -1,0 +1,6 @@
+{
+  "type": "object",
+  "title": "signup",
+  "properties": { "plan": { "type": "string" } },
+  "required": ["plan"]
+}

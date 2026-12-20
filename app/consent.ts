@@ -1,22 +1,32 @@
-import type { ConsentGate, ConsentStatus } from "@bivrotha/sdk";
+import type { ConsentGate, ConsentStatus, Purpose } from "@bivrotha/sdk";
 
 // The SDK is fail-closed: until this gate says "granted" it writes no storage and sends nothing.
+// The banner's answer is kept in localStorage as the list of purposes the visitor agreed to.
 const KEY = "bivrotha-consent";
 const listeners = new Set<() => void>();
 
-export function consentStatus(): ConsentStatus {
+function answer(): Purpose[] | null {
+  if (typeof localStorage === "undefined") return null;
   const v = localStorage.getItem(KEY);
-  return v === "granted" || v === "denied" ? v : "unknown";
+  return v === null ? null : (v.split(",").filter(Boolean) as Purpose[]);
 }
 
-export function setConsent(granted: boolean): void {
-  localStorage.setItem(KEY, granted ? "granted" : "denied");
+export function consentStatus(): ConsentStatus {
+  const granted = answer();
+  return granted === null ? "unknown" : granted.length > 0 ? "granted" : "denied";
+}
+
+export function setConsent(purposes: Purpose[]): void {
+  localStorage.setItem(KEY, purposes.join(","));
   for (const fn of listeners) fn();
 }
 
-// One toggle covers analytics only; personalization stays denied in this demo.
 export const gate: ConsentGate = {
-  status: (purpose) => (purpose === "analytics" ? consentStatus() : "denied"),
+  status(purpose) {
+    const granted = answer();
+    if (granted === null) return "unknown";
+    return granted.includes(purpose) ? "granted" : "denied";
+  },
   subscribe(fn) {
     listeners.add(fn);
     return () => listeners.delete(fn);
